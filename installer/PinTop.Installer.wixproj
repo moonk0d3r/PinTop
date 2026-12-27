@@ -1,0 +1,10 @@
+<Project Sdk="WixToolset.Sdk/5.0.2">
+  <PropertyGroup>
+    <OutputName>PinTop-Setup</OutputName>
+    <InstallerPlatform>x64</InstallerPlatform>
+    <AppDir Condition="'$(AppDir)' == ''">$(MSBuildThisFileDirectory)..\artifacts\app</AppDir>
+    <DefineConstants>AppDir=$(AppDir);AppVersion=$(Version)</DefineConstants>
+    <!-- ICE91 only warns that per-user files are per-user, which is the intent. -->
+    <SuppressIces>ICE91</SuppressIces>
+  </PropertyGroup>
+</Project>

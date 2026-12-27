@@ -1,0 +1,14 @@
+<Project>
+  <PropertyGroup>
+    <Version>1.0.1</Version>
+    <Company>PinTop</Company>
+    <Product>PinTop</Product>
+    <Copyright>PinTop</Copyright>
+    <!-- The .NET patch bundled into releases. Raise it with every .NET security update, then rebuild. -->
+    <RuntimeFrameworkVersion Condition="'$(RuntimeIdentifier)' != ''">10.0.16</RuntimeFrameworkVersion>
+    <AnalysisModeSecurity>All</AnalysisModeSecurity>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+</Project>

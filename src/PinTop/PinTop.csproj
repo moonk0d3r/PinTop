@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ApplicationIcon>Assets\PinTop.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyTitle>PinTop</AssemblyTitle>
+    <Description>Keeps chosen windows always on top.</Description>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+    <!-- Favour a small idle footprint over throughput. -->
+    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
+    <TieredPGO>false</TieredPGO>
+    <!-- DOTNET_STARTUP_HOOKS must not load code into PinTop. (.NET offers no build switch for its profiler variables.) -->
+    <StartupHookSupport>false</StartupHookSupport>
+    <DefineConstants Condition="'$(TestInstance)' == 'true'">$(DefineConstants);TEST_INSTANCE</DefineConstants>
+    <NoWarn>$(NoWarn);WFO0003</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="7" />
+    <Using Include="System.IO" />
+    <!-- Windows Forms is only used for the tray icon; keep its names out of the way of WPF's. -->
+    <Using Remove="System.Windows.Forms" />
+    <Using Remove="System.Drawing" />
+    <Resource Include="Assets\PinTop.ico" />
+    <InternalsVisibleTo Include="PinTop.Tests" />
+    <ProjectReference Include="..\PinTop.Core\PinTop.Core.csproj" />
+  </ItemGroup>
+</Project>

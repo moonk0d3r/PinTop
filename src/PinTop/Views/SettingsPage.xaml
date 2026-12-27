@@ -1,0 +1,150 @@
+<UserControl x:Class="PinTop.Views.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:c="clr-namespace:PinTop.Controls" x:Name="Page" Focusable="False">
+    <UserControl.Resources>
+        <BooleanToVisibilityConverter x:Key="Show"/>
+        <Style x:Key="Card" TargetType="Border">
+            <Setter Property="Background" Value="{DynamicResource Brush.Panel}"/>
+            <Setter Property="BorderBrush" Value="{DynamicResource Brush.Border}"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="CornerRadius" Value="12"/>
+            <Setter Property="Padding" Value="16,4"/>
+        </Style>
+        <Style x:Key="Line" TargetType="Border">
+            <Setter Property="MinHeight" Value="52"/>
+            <Setter Property="Padding" Value="0,8"/>
+        </Style>
+        <Style x:Key="Choice" TargetType="Border" BasedOn="{StaticResource SegmentHost}">
+            <Setter Property="DockPanel.Dock" Value="Right"/>
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsNarrow, ElementName=Page}" Value="True">
+                    <Setter Property="DockPanel.Dock" Value="Bottom"/>
+                    <Setter Property="Margin" Value="0,8,0,0"/>
+                    <Setter Property="HorizontalAlignment" Value="Left"/>
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+        <Style x:Key="Problem" TargetType="TextBlock" BasedOn="{StaticResource Text.Caption}">
+            <Setter Property="Foreground" Value="{DynamicResource Brush.Danger}"/>
+            <Setter Property="TextWrapping" Value="Wrap"/>
+            <Setter Property="AutomationProperties.LiveSetting" Value="Polite"/>
+            <Style.Triggers><Trigger Property="Text" Value=""><Setter Property="Visibility" Value="Collapsed"/></Trigger></Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+    <Grid>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition/></Grid.RowDefinitions>
+        <StackPanel Margin="20,12,20,8">
+            <Button x:Name="BackButton" Style="{StaticResource Button.Link}" Height="30" HorizontalAlignment="Left" Margin="-8,0,0,8" Click="OnBack" AutomationProperties.Name="Back to windows">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Style="{StaticResource Icon}" Text="&#xE72B;" FontSize="11" Margin="0,1,8,0"/>
+                    <TextBlock Text="Back to windows"/>
+                </StackPanel>
+            </Button>
+            <TextBlock Text="Preferences" Style="{StaticResource Text.PageTitle}" AutomationProperties.HeadingLevel="Level1"/>
+        </StackPanel>
+        <ScrollViewer x:Name="Scroller" Grid.Row="1" VerticalScrollBarVisibility="Auto" Focusable="False" PanningMode="VerticalOnly">
+            <StackPanel Margin="20,0,10,20">
+                <TextBlock Text="APPEARANCE" Style="{StaticResource Text.Group}" Margin="4,16,0,8" AutomationProperties.HeadingLevel="Level2"/>
+                <Border Style="{StaticResource Card}"><StackPanel>
+                    <Border Style="{StaticResource Line}"><DockPanel>
+                        <Border Style="{StaticResource Choice}"><StackPanel Orientation="Horizontal">
+                            <RadioButton Style="{StaticResource Segment}" GroupName="Theme" Content="Midnight" IsChecked="{Binding IsMidnight}" AutomationProperties.Name="Appearance: Midnight"/>
+                            <RadioButton Style="{StaticResource Segment}" GroupName="Theme" Content="Daylight" IsChecked="{Binding IsDaylight}" AutomationProperties.Name="Appearance: Daylight"/>
+                            <RadioButton Style="{StaticResource Segment}" GroupName="Theme" Content="Follow system" IsChecked="{Binding IsSystemTheme}" AutomationProperties.Name="Appearance: Follow system"/>
+                        </StackPanel></Border>
+                        <TextBlock Text="Appearance" Style="{StaticResource Text.Base}" VerticalAlignment="Center"/>
+                    </DockPanel></Border>
+                    <Border Style="{StaticResource Line}"><DockPanel>
+                        <Border Style="{StaticResource Choice}"><StackPanel Orientation="Horizontal">
+                            <RadioButton Style="{StaticResource Segment}" GroupName="Motion" Content="System" IsChecked="{Binding IsMotionSystem}" AutomationProperties.Name="Motion: System"/>
+                            <RadioButton Style="{StaticResource Segment}" GroupName="Motion" Content="Reduced" IsChecked="{Binding IsMotionReduced}" AutomationProperties.Name="Motion: Reduced"/>
+                            <RadioButton Style="{StaticResource Segment}" GroupName="Motion" Content="Full" IsChecked="{Binding IsMotionFull}" AutomationProperties.Name="Motion: Full"/>
+                        </StackPanel></Border>
+                        <TextBlock Text="Motion" Style="{StaticResource Text.Base}" VerticalAlignment="Center"/>
+                    </DockPanel></Border>
+                </StackPanel></Border>
+                <TextBlock Text="BEHAVIOR" Style="{StaticResource Text.Group}" Margin="4,16,0,8" AutomationProperties.HeadingLevel="Level2"/>
+                <Border Style="{StaticResource Card}"><StackPanel>
+                    <Border Style="{StaticResource Line}"><DockPanel>
+                        <c:SwitchBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding LaunchAtStartup}" AutomationProperties.Name="Launch at startup"/>
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                            <TextBlock Text="Launch at startup" Style="{StaticResource Text.Base}" TextWrapping="Wrap"/>
+                            <TextBlock Text="Starts quietly in the tray" Style="{StaticResource Text.Caption}" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding StartupError}" Style="{StaticResource Problem}"/>
+                        </StackPanel>
+                    </DockPanel></Border>
+                    <Border Style="{StaticResource Line}"><DockPanel>
+                        <c:SwitchBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding RestorePins}" AutomationProperties.Name="Remember pinned applications"/>
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                            <TextBlock Text="Remember pinned applications" Style="{StaticResource Text.Base}" TextWrapping="Wrap"/>
+                            <TextBlock Text="Pins them again when they reopen after a restart" Style="{StaticResource Text.Caption}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </DockPanel></Border>
+                    <Border Style="{StaticResource Line}"><DockPanel>
+                        <c:SwitchBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding Notifications}" AutomationProperties.Name="Show notifications"/>
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                            <TextBlock Text="Show notifications" Style="{StaticResource Text.Base}" TextWrapping="Wrap"/>
+                            <TextBlock Text="When a window is pinned or unpinned" Style="{StaticResource Text.Caption}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </DockPanel></Border>
+                    <Border Style="{StaticResource Line}"><DockPanel>
+                        <c:SwitchBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding CloseToTray}" AutomationProperties.Name="Minimize to tray on close"/>
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                            <TextBlock Text="Minimize to tray on close" Style="{StaticResource Text.Base}" TextWrapping="Wrap"/>
+                            <TextBlock Text="When off, closing PinTop quits and unpins everything" Style="{StaticResource Text.Caption}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </DockPanel></Border>
+                </StackPanel></Border>
+                <TextBlock Text="PINNED WINDOWS" Style="{StaticResource Text.Group}" Margin="4,16,0,8" AutomationProperties.HeadingLevel="Level2"/>
+                <Border Style="{StaticResource Card}"><StackPanel>
+                    <Border Style="{StaticResource Line}"><DockPanel>
+                        <c:SwitchBox DockPanel.Dock="Right" Style="{StaticResource Switch}" IsChecked="{Binding ShowIndicator}" AutomationProperties.Name="Identify pinned windows" IsEnabled="{Binding IsIndicatorSupported}"/>
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                            <TextBlock Text="Identify pinned windows" Style="{StaticResource Text.Base}" TextWrapping="Wrap"/>
+                            <TextBlock Text="{Binding IndicatorHint}" Style="{StaticResource Text.Caption}" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </DockPanel></Border>
+                    <Border Style="{StaticResource Line}" Visibility="{Binding ShowIndicator, Converter={StaticResource Show}}"><DockPanel>
+                        <ItemsControl DockPanel.Dock="Right" ItemsSource="{Binding IndicatorColors}" Focusable="False" VerticalAlignment="Center">
+                            <ItemsControl.ItemsPanel><ItemsPanelTemplate><StackPanel Orientation="Horizontal"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <RadioButton GroupName="IndicatorColor" IsChecked="{Binding IsSelected}" ToolTip="{Binding Name}" AutomationProperties.Name="{Binding Name}" FocusVisualStyle="{StaticResource Focus}" Margin="4,0,0,0">
+                                        <RadioButton.Template>
+                                            <ControlTemplate TargetType="RadioButton">
+                                                <Grid Width="28" Height="28" Background="Transparent">
+                                                    <Ellipse x:Name="Ring" Stroke="{DynamicResource Brush.Text}" StrokeThickness="2" Visibility="Hidden"/>
+                                                    <Ellipse Width="18" Height="18" Fill="{Binding Brush}" Stroke="{DynamicResource Brush.Border}"/>
+                                                </Grid>
+                                                <ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="Ring" Property="Visibility" Value="Visible"/></Trigger></ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </RadioButton.Template>
+                                    </RadioButton>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                        <TextBlock Text="Border color" Style="{StaticResource Text.Base}" VerticalAlignment="Center"/>
+                    </DockPanel></Border>
+                </StackPanel></Border>
+                <TextBlock Text="SHORTCUTS" Style="{StaticResource Text.Group}" Margin="4,16,0,8" AutomationProperties.HeadingLevel="Level2"/>
+                <Border Style="{StaticResource Card}"><StackPanel>
+                    <ItemsControl ItemsSource="{Binding Shortcuts}" Focusable="False">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Style="{StaticResource Line}"><DockPanel>
+                                    <c:ShortcutBox DockPanel.Dock="Right" Shortcut="{Binding Text}" Recorder="{Binding}" AutomationProperties.Name="{Binding AccessibleName}" VerticalAlignment="Center"
+                                                   ToolTip="Click, then press the new keys. Esc cancels, Backspace turns it off."/>
+                                    <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                                        <TextBlock Text="{Binding Label}" Style="{StaticResource Text.Base}" TextWrapping="Wrap"/>
+                                        <TextBlock Text="{Binding Error, Mode=OneWay}" Style="{StaticResource Problem}"/>
+                                    </StackPanel>
+                                </DockPanel></Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel></Border>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</UserControl>
